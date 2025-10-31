@@ -1,0 +1,263 @@
+{
+	"info": {
+		"_postman_id": "eb958809-7407-4d70-8332-641770733fce",
+		"name": "superHeroes",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get super heroes before create",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "aed9a384-3494-45d1-b124-585dcbdc5410",
+						"exec": [
+							"var obj = JSON.parse(responseBody);\r",
+							"var count = obj.length;\r",
+							"console.log(\"Total number super heroes is \",count);\r",
+							"\r",
+							"pm.environment.set(\"numberOfHeroes\",count);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "42c4503b-947b-4725-8e53-e1c806e4211d",
+						"exec": [],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"id": "f279a908-1553-4b5f-b996-dd4d82376054",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{BaseURI}}/superheroes"
+			},
+			"response": []
+		},
+		{
+			"name": "Create super hero",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "57330337-d60c-4149-bc3e-b3cf197f4b32",
+						"exec": [
+							"pm.environment.set(\"idHero\",JSON.parse(responseBody).id);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3c833470-87c6-40cb-b59f-a317bb962c25",
+						"exec": [],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"id": "da81ed5f-4055-4065-83e7-490e1366b77c",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"birthDate\": \"2019-02-21\",\r\n  \"city\": \"New York\",\r\n  \"fullName\": \"Maradona\",\r\n  \"gender\": \"F\",\r\n  \"mainSkill\": \"Magic\",\r\n  \"phone\": \"+74998884433\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{BaseURI}}/superheroes"
+			},
+			"response": []
+		},
+		{
+			"name": "Get super hero by id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "bf4b2b4f-7aa1-4051-89a1-7604ab606966",
+						"exec": [
+							"var id = pm.environment.get(\"idHero\");\r",
+							"\r",
+							"pm.test(\"Response body contains id: \" + id, function () {\r",
+							"    pm.expect(JSON.parse(responseBody).id).eql(id);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "e6d458ef-e211-4f82-b639-784ce1f66947",
+						"exec": [],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"id": "392c9bb8-9ff9-4063-b1c4-24ca171b3d6e",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{BaseURI}}/superheroes/{{idHero}}"
+			},
+			"response": []
+		},
+		{
+			"name": "Get super heroes after create",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "b6092d44-f279-4063-8110-f815ed1144ab",
+						"exec": [
+							"var obj = JSON.parse(responseBody);\r",
+							"var numberNew = obj.length;\r",
+							"console.log(\"New number of heroes -> \",numberNew);\r",
+							"\r",
+							"var numberOld = pm.environment.get(\"numberOfHeroes\");\r",
+							"console.log(\"Old number of heroes -> \", numberOld);\r",
+							"\r",
+							"pm.test(\"New number of heroes = \" + numberNew), function(){\r",
+							"    pm.expect(numberOld+1).to.eql(numberNew);\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "7db776af-1527-42c2-8fe8-3e4d725ecb1c",
+						"exec": [],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"id": "9918037e-6c78-4126-8d9f-ed87733b4b4b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "{{BaseURI}}/superheroes"
+			},
+			"response": []
+		},
+		{
+			"name": "Modify hero's city",
+			"id": "3778cbf5-fcfb-48b1-b013-4e293497adb2",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"birthDate\": \"2019-02-21\",\r\n  \"city\": \"Berlin\",\r\n  \"fullName\": \"Maradona\",\r\n  \"gender\": \"F\",\r\n  \"mainSkill\": \"Magic\",\r\n  \"phone\": \"+74998884433\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "{{BaseURI}}/superheroes/{{idHero}}"
+			},
+			"response": []
+		},
+		{
+			"name": "Get super hero by id after modify",
+			"id": "70514202-d704-4d48-9db9-906948a6a303",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": "{{BaseURI}}/superheroes/{{idHero}}"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete hero by id",
+			"id": "a0c4f040-f303-4654-b21a-cf6e6d87f5ac",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": "{{BaseURI}}/superheroes/{{idHero}}"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "ca12e21e-5413-4a37-8c12-1a75070697cc",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "9313b2e0-0a13-44fe-b02c-a11b9912dae3",
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"pm.test(\"Status code is 200\", function () {\r",
+					"    pm.response.to.have.status(200);\r",
+					"});\r",
+					"\r",
+					"pm.test(\"Response time is less than 700ms\", function () {\r",
+					"    pm.expect(pm.response.responseTime).to.be.below(700);\r",
+					"});\r",
+					"\r",
+					"pm.test(\"Status code name has string:OK\", function () {\r",
+					"    pm.response.to.have.status(\"OK\");\r",
+					"});"
+				]
+			}
+		}
+	]
+}
